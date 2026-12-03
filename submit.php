@@ -160,13 +160,17 @@ try {
         $target = $clean((string) ($data['target'] ?? 'Any Available MITR Coordinator'), 80);
         $location = $clean((string) ($data['location'] ?? ''), 80);
         $note = $clean((string) ($data['note'] ?? ''), 2000, true);
+        $phone = $clean((string) ($data['phone'] ?? ''), 20);
         if (!in_array($location, $spots, true)) {
             mitr_fail(400, 'Please choose a meeting spot.');
+        }
+        if (!preg_match('/^\+?[0-9][0-9 \-]{8,14}$/', $phone)) {
+            mitr_fail(400, 'Please enter a valid mobile number.');
         }
         $to[] = 'mitr@smail.iitm.ac.in';
         $subject = 'Book a Coffee with MITR';
         $body = "A coffee chat was requested through the MITR wellness portal.\n\n"
-            . "Name: {$name}\nEmail: {$email}\nRequest goes to: {$target}\nPreferred spot: {$location}\n";
+            . "Name: {$name}\nEmail: {$email}\nMobile: {$phone}\nRequest goes to: {$target}\nPreferred spot: {$location}\n";
         if ($note !== '') {
             $body .= "\nNote:\n{$note}\n";
         }

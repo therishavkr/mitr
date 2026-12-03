@@ -58,6 +58,13 @@
         '               class="w-full rounded-xl border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:border-primary focus:ring-primary">',
         '      </div>',
         '      <div>',
+        '        <label for="coffee-phone" class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Mobile number</label>',
+        '        <input type="tel" id="coffee-phone" required maxlength="16" autocomplete="tel" inputmode="tel"',
+        '               pattern="\\+?[0-9][0-9 \\-]{8,14}" placeholder="98765 43210"',
+        '               title="Enter a valid mobile number (10 digits, optionally with country code)"',
+        '               class="w-full rounded-xl border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:border-primary focus:ring-primary">',
+        '      </div>',
+        '      <div>',
         '        <label for="coffee-peer" class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Request goes to</label>',
         '        <input type="text" id="coffee-peer" readonly',
         '               class="w-full rounded-xl border-outline-variant bg-surface-container px-4 py-2.5 text-sm font-semibold text-primary">',
@@ -144,12 +151,14 @@
             var note = document.getElementById('coffee-note').value.trim();
             var nameVal = ((document.getElementById('coffee-name') || {}).value || '').trim();
             var emailVal = ((document.getElementById('coffee-email') || {}).value || '').trim();
+            var phoneVal = ((document.getElementById('coffee-phone') || {}).value || '').trim();
 
             var subject = 'Book a Coffee with MITR — ' + target;
             var body = 'Hello Team MITR,\n\n'
                 + 'I would like to request a casual coffee chat as part of Book a Coffee with MITR.\n\n'
                 + 'Name: ' + nameVal + '\n'
                 + 'Email: ' + emailVal + '\n'
+                + 'Mobile: ' + phoneVal + '\n'
                 + 'Request goes to: ' + target + '\n'
                 + 'Preferred Spot: ' + location + '\n\n';
 
